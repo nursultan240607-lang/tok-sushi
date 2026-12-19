@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>TOK sushi — тапсырыс</title>
+<meta name="claude:search" content="TOK sushi мәзірі: роллдар, қанаттар, пицца. Әр тағамның санын таңдап, жалпы соманы көруге және чек алуға болатын тапсырыс беті. Қараңғы фонда қызғылт-сары акцентпен жасалған, телефонға ыңғайлы.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f2;--surf:#fff;--ink:#1d1a17;--mut:#7a716a;--line:#e8dfd5;--acc:#f26a1b;--accink:#fff;--pap:#fffdf8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--surf:#202226;--ink:#f3efe9;--mut:#9a948c;--line:#2d3036}}
+:root[data-theme="dark"]{--bg:#17181b;--surf:#202226;--ink:#f3efe9;--mut:#9a948c;--line:#2d3036}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 Inter,system-ui,sans-serif;padding-bottom:96px}
+header{background:var(--acc);color:#fff;padding:22px 16px 18px}
+header h1{margin:0;font:600 34px/1 Oswald,Impact,sans-serif;letter-spacing:.5px}
+header p{margin:6px 0 0;opacity:.92}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+h2{font:600 24px/1 Oswald,Impact,sans-serif;margin:28px 0 4px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font:500 14px Inter,sans-serif;color:var(--mut)}
+.it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.nm{flex:1;min-width:0}.nm b{font-weight:500}.nm span{display:block;color:var(--mut);font-size:14px}
+.st{display:flex;align-items:center;gap:2px}
+button{font:inherit;cursor:pointer;color:inherit}
+.st button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surf);font-size:20px;line-height:1}
+.st button.add{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.st output{min-width:30px;text-align:center;font-weight:600}
+.it.on .nm b{color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surf);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;justify-content:center}
+.bar .sum{flex:1;max-width:400px}.sum small{display:block;color:var(--mut);font-size:13px}.sum strong{font:600 24px Oswald,Impact,sans-serif}
+.go{background:var(--acc);color:var(--accink);border:0;border-radius:10px;padding:13px 20px;font-weight:600}
+.go:disabled{opacity:.4;cursor:default}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;overflow:auto;padding:20px 14px}
+.ov.show{display:block}
+.rc{max-width:360px;margin:0 auto;background:var(--pap);color:#1d1a17;padding:22px 18px;font:14px/1.5 "Courier New",monospace;border-radius:4px;
+-webkit-mask:radial-gradient(5px at 50% 100%,#0000 98%,#000) 0 100%/12px 51% repeat-x,linear-gradient(#000 0 0) 0 0/100% 50% no-repeat;mask:radial-gradient(5px at 50% 100%,#0000 98%,#000) 0 100%/12px 51% repeat-x,linear-gradient(#000 0 0) 0 0/100% 50% no-repeat;padding-bottom:30px}
+.rc h3{margin:0;text-align:center;font:600 26px Oswald,Impact,sans-serif}
+.rc .c{text-align:center}.rc hr{border:0;border-top:1px dashed #1d1a17;margin:10px 0}
+.rl{display:flex;justify-content:space-between;gap:10px}.rl .q{color:#5a524b}
+.tot{font-weight:700;font-size:18px}
+.acts{max-width:360px;margin:14px auto 0;display:flex;gap:8px}
+.acts button{flex:1;padding:12px;border-radius:10px;border:1px solid #fff5;background:#fff2;color:#fff}
+.acts .p{background:var(--acc);border-color:var(--acc)}
+.snd{max-width:360px;margin:14px auto 0}
+.snd input{width:100%;padding:12px;border-radius:10px;border:1px solid #fff5;background:#fff;color:#1d1a17;font:inherit}
+.snd .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.snd .row button{flex:1;min-width:80px;padding:12px;border-radius:10px;border:0;color:#fff;font-weight:600}
+#wa{background:#25a244}#tg{background:#2a8fd0}#sm{background:#6b6b75}#sh{background:#f26a1b}
+header{position:relative}
+.hb{position:absolute;right:14px;top:18px;background:#0003;color:#fff;border:1px solid #fff6;border-radius:999px;padding:8px 14px;font-weight:600}
+.hp{max-width:420px;margin:0 auto;background:var(--surf);color:var(--ink);border-radius:14px;padding:16px}
+.hh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.hh button,.hf button{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.hr{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.hr>div{flex:1}.hr span{display:block;color:var(--mut);font-size:14px}
+.hr>button{background:none;border:0;color:var(--mut);font-size:18px;padding:6px 10px}
+.hf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.em{color:var(--mut)}
+[hidden]{display:none!important}
+.sr{max-width:640px;margin:14px auto 0;padding:0 16px}
+.sr input,.ex input,.ex select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);font:inherit}
+.ex{max-width:640px;margin:0 auto;padding:0 16px 20px}
+.ex label{display:block;margin-top:12px;color:var(--mut);font-size:14px}
+.ex label input,.ex label select{margin-top:4px}
+.two{display:flex;gap:8px;margin-top:4px}.two>*{flex:1}.two input,.two select{margin-top:0!important}
+#rb{right:110px}.hf{flex-wrap:wrap}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.kpi div{background:var(--bg);border-radius:10px;padding:10px}.kpi small{display:block;color:var(--mut);font-size:12px}.kpi strong{font:600 18px Oswald,Impact,sans-serif}
+.rr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}h4{margin:16px 0 4px}
+#rs{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);font:inherit}
+.sr{display:flex;gap:8px}.sr input{flex:1;min-width:0}
+.lg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.lg button{border:0;background:var(--surf);padding:0 12px;font-weight:600}.lg button.on{background:var(--acc);color:#fff}
+</style>
+</head>
+<body>
+<header><button class="hb" id="rb">Есеп</button><button class="hb" id="hb">Чектер</button><h1>TOK sushi</h1><p>Ас болсын! Тағамды таңдаңыз — сома мен чек өзі шығады.</p></header>
+<div class="sr"><input id="sq" type="search" placeholder="Тағамды іздеу" aria-label="Тағамды іздеу"><div class="lg"><button data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button></div></div>
+<noscript><div style="margin:14px 16px;padding:12px;border-radius:10px;background:#f26a1b;color:#fff;font-weight:600">Тапсырыс беру үшін сайтты файл ретінде емес, сілтеме арқылы Safari немесе Chrome-да ашыңыз. / Откройте сайт по ссылке в Safari или Chrome, а не как файл.</div></noscript>
+<main id="menu"><h2>Ыстық роллдар<small>8 дана</small></h2><div class="it"><div class="nm"><b>Фреш</b><span>1 790 ₸</span></div></div><div class="it"><div class="nm"><b>Фреш темпура</b><span>1 790 ₸</span></div></div><div class="it"><div class="nm"><b>Цезарь темпура</b><span>1 790 ₸</span></div></div><div class="it"><div class="nm"><b>Краб темпура</b><span>1 790 ₸</span></div></div><div class="it"><div class="nm"><b>Цезарь запечённый</b><span>1 990 ₸</span></div></div><div class="it"><div class="nm"><b>Америка темпура</b><span>1 790 ₸</span></div></div><div class="it"><div class="nm"><b>Лосось темпура</b><span>1 790 ₸</span></div></div><div class="it"><div class="nm"><b>Саке темпура</b><span>1 790 ₸</span></div></div><div class="it"><div class="nm"><b>Каппа темпура</b><span>1 490 ₸</span></div></div><div class="it"><div class="nm"><b>Фила запечённая</b><span>1 790 ₸</span></div></div><div class="it"><div class="nm"><b>Фила гриль</b><span>2 490 ₸</span></div></div><h2>Суық роллдар<small>8 дана</small></h2><div class="it"><div class="nm"><b>Фила классика</b><span>2 490 ₸</span></div></div><div class="it"><div class="nm"><b>Калифорния</b><span>1 990 ₸</span></div></div><div class="it"><div class="nm"><b>Аляска</b><span>1 990 ₸</span></div></div><div class="it"><div class="nm"><b>Бонито</b><span>1 990 ₸</span></div></div><div class="it"><div class="nm"><b>Ролл с огурцом</b><span>890 ₸</span></div></div><div class="it"><div class="nm"><b>Ролл с лососем</b><span>1 190 ₸</span></div></div><div class="it"><div class="nm"><b>Фила лето</b><span>1 990 ₸</span></div></div><div class="it"><div class="nm"><b>Ролл с авокадо</b><span>1 190 ₸</span></div></div><h2>Қанаттар мен гарнир<small></small></h2><div class="it"><div class="nm"><b>Куриные крылышки 8 шт.</b><span>1 990 ₸</span></div></div><div class="it"><div class="nm"><b>Наггетсы 8 шт.</b><span>1 090 ₸</span></div></div><div class="it"><div class="nm"><b>Картофель фри</b><span>650 ₸</span></div></div><h2>Пицца<small>Ø 33 см</small></h2><div class="it"><div class="nm"><b>Маргарита</b><span>2 490 ₸</span></div></div><div class="it"><div class="nm"><b>Пепперони</b><span>2 490 ₸</span></div></div><div class="it"><div class="nm"><b>Четыре сезона</b><span>2 490 ₸</span></div></div><div class="it"><div class="nm"><b>Куриная</b><span>2 490 ₸</span></div></div><div class="it"><div class="nm"><b>Пицца с грибами</b><span>2 490 ₸</span></div></div><div class="it"><div class="nm"><b>Сырная</b><span>2 190 ₸</span></div></div><h2>Сусындар<small></small></h2><div class="it"><div class="nm"><b>Кола 1 л</b><span>650 ₸</span></div></div></main>
+<section class="ex" id="ex"><h2>Тапсырыс мәліметі</h2>
+<label>Тапсырыс түрі<select id="ot"><option value="deliv">Үйге жеткізу</option><option value="pick">Өзі алып кетеді</option><option value="hall">Залда</option></select></label>
+<label>Клиент аты<input id="cn"></label>
+<label>Клиент нөмірі<input id="cph" type="tel" inputmode="tel" placeholder="8 7xx xxx xx xx"></label>
+<div id="dl"><label>Мекенжай<input id="ad"></label><label>Жеткізу бағасы, ₸<input id="dv" type="number" inputmode="numeric" value="500" min="0"></label></div>
+<label>Жеңілдік<span class="two"><input id="ds" type="number" inputmode="decimal" min="0" placeholder="0"><select id="du"><option>%</option><option>₸</option></select></span></label>
+<label>Чаевые, ₸<input id="tp" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+<label>Төлем түрі<select id="pm"><option value="Kaspi">Kaspi</option><option value="Қолма-қол">Қолма-қол</option><option value="Карта">Карта</option></select></label>
+<label>Жазба<input id="nt" placeholder="Соусты көбірек, пиццаны кеспеңіз..."></label></section>
+<div class="bar"><div class="sum"><small id="cnt">Таңдалған жоқ</small><strong id="tot">0 ₸</strong></div><button class="go" id="chk" disabled>Чекті көру</button></div>
+<div class="ov" id="rp"><div class="hp"><div class="hh"><b>Есеп</b><button id="rx">Жабу</button></div><select id="rs"><option value="d">Бүгін</option><option value="w">Соңғы 7 күн</option><option value="m">Осы ай</option><option value="a">Барлығы</option></select><div id="rbody"></div></div></div>
+<div class="ov" id="hs"><div class="hp"><div class="hh"><b>Сақталған чектер</b><button id="hx">Жабу</button></div><div id="hl"></div><div class="hf"><span id="hsum"></span><button id="csv">Excel-ге көшіру</button><button id="hc">Барлығын өшіру</button><textarea id="tsv" hidden readonly rows="6" style="width:100%"></textarea></div></div></div>
+<div class="ov" id="ov"><div class="rc" id="rc"></div><div class="snd"><div class="row"><button id="wa">WhatsApp</button><button id="tg">Telegram</button><button id="sm">SMS</button><button id="sh" hidden>Бөлісу</button></div></div><div class="acts"><button id="back">Жабу</button><button id="cp">Көшіру</button><button class="p" id="clr">Жаңа тапсырыс</button></div></div>
+<script>
+const M=[
+["Ыстық роллдар","8 дана",[["Фреш",1790],["Фреш темпура",1790],["Цезарь темпура",1790],["Краб темпура",1790],["Цезарь запечённый",1990],["Америка темпура",1790],["Лосось темпура",1790],["Саке темпура",1790],["Каппа темпура",1490],["Фила запечённая",1790],["Фила гриль",2490]]],
+["Суық роллдар","8 дана",[["Фила классика",2490],["Калифорния",1990],["Аляска",1990],["Бонито",1990],["Ролл с огурцом",890],["Ролл с лососем",1190],["Фила лето",1990],["Ролл с авокадо",1190]]],
+["Қанаттар мен гарнир","",[["Куриные крылышки 8 шт.",1990],["Наггетсы 8 шт.",1090],["Картофель фри",650]]],
+["Пицца","Ø 33 см",[["Маргарита",2490],["Пепперони",2490],["Четыре сезона",2490],["Куриная",2490],["Пицца с грибами",2490],["Сырная",2190]]],
+["Сусындар","",[["Кола 1 л",650]]]];
+const q={},$=id=>document.getElementById(id),f=n=>n.toLocaleString("ru-RU").replace(/\u00a0/g," ")+" ₸";
+let k=0,h="";
+M.forEach(([t,s,L])=>{h+=`<h2>${t}<small>${s}</small></h2>`;L.forEach(([n,p])=>{k++;h+=`<div class="it" id="r${k}"><div class="nm"><b>${n}</b><span>${f(p)}</span></div><div class="st"><button data-i="${k}" data-d="-1" aria-label="Азайту" hidden>−</button><output id="o${k}" hidden>0</output><button class="add" data-i="${k}" data-d="1" aria-label="${n} қосу">+</button></div></div>`})});
+$("menu").innerHTML=h;
+const flat=M.flatMap(c=>c[2]);
+function upd(){let c=0,s=0;flat.forEach(([n,p],i)=>{const v=q[i+1]||0,r=$("r"+(i+1));c+=v;s+=v*p;r.classList.toggle("on",v>0);r.querySelector("[data-d='-1']").hidden=!v;$("o"+(i+1)).hidden=!v;$("o"+(i+1)).textContent=v});
+$("cnt").textContent=c?c+" дана таңдалды":"Таңдалған жоқ";$("tot").textContent=f(calc(s).total);$("chk").disabled=!c}
+$("menu").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=b.dataset.i;q[i]=Math.max(0,(q[i]||0)+ +b.dataset.d);upd()};
+let txt="";
+function receipt(){const d=new Date(),p=x=>String(x).padStart(2,"0"),no=p(d.getHours())+p(d.getMinutes())+p(d.getSeconds());
+let s=0,rows="",t=["TOK sushi","Ас болсын!","-".repeat(30),`${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`,"Чек № "+no,"-".repeat(30)];
+flat.forEach(([n,pr],i)=>{const v=q[i+1]||0;if(!v)return;s+=v*pr;rows+=`<div>${n}</div><div class="rl q"><span>${v} × ${f(pr)}</span><span>${f(v*pr)}</span></div>`;t.push(n,`  ${v} x ${f(pr)} = ${f(v*pr)}`)});
+const k=calc(s),L=[],I=[['Үйге жеткізу','Өзі алып кетеді','Залда'][$('ot').selectedIndex],$('cn').value.trim(),$('cph').value.trim(),$('ot').value=='deliv'?$('ad').value.trim():'',$('nt').value.trim()?'Жазба: '+$('nt').value.trim():''].filter(Boolean);
+if(k.dl)L.push(['Жеткізу','+'+f(k.dl)]);if(k.d)L.push(['Жеңілдік','−'+f(k.d)]);if(k.tp)L.push(['Чаевые','+'+f(k.tp)]);
+t.splice(6,0,...I,'-'.repeat(30));t.push('-'.repeat(30));if(L.length){t.push('Сомасы: '+f(s));L.forEach(([a,b])=>t.push(a+': '+b))}t.push('ЖИЫНЫ: '+f(k.total),'Төлем: '+$('pm').value,'','Рақмет!');txt=tr(t.join('\n'));
+$("rc").innerHTML=`<h3>TOK sushi</h3><div class="c">Ас болсын!</div><hr><div class="rl"><span>${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}</span><span>№ ${no}</span></div><hr>${I.map(x=>`<div>${esc(x)}</div>`).join('')}<hr>${rows}<hr>${L.length?`<div class="rl"><span>Сомасы</span><span>${f(s)}</span></div>`+L.map(([a,b])=>`<div class="rl"><span>${a}</span><span>${b}</span></div>`).join(''):''}<div class="rl tot"><span>ЖИЫНЫ</span><span>${f(k.total)}</span></div><div class="rl"><span>Төлем</span><span>${esc($('pm').value)}</span></div><hr><div class="c">Рақмет!</div>`}
+let cur=null;
+$("back").onclick=()=>$("ov").classList.remove("show");
+$("clr").onclick=()=>{cur=null;['cn','cph','ad','ds','tp','nt'].forEach(i=>$(i).value='');for(const i in q)delete q[i];upd();$("ov").classList.remove("show");scrollTo(0,0)};
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("cp").textContent="Көшірілді"}catch(e){$("cp").textContent="Көшіру мүмкін емес"}setTimeout(()=>$("cp").textContent="Көшіру",1600)};
+const ph=()=>{let d=$("cph").value.replace(/\D/g,"");if(d.length==11&&d[0]=="8")d="7"+d.slice(1);if(d.length==10)d="7"+d;return d};
+const go=u=>{const w=window.open(u,"_blank");if(!w)location.href=u};
+$("wa").onclick=()=>go("https://wa.me/"+ph()+"?text="+encodeURIComponent(txt));
+$("tg").onclick=()=>go("https://t.me/share/url?url=%20&text="+encodeURIComponent(txt));
+$("sm").onclick=()=>go("sms:"+(ph()?"+"+ph():"")+"?body="+encodeURIComponent(txt));
+if(navigator.share){$("sh").hidden=false;$("sh").onclick=async()=>{try{await navigator.share({text:txt})}catch(e){}}}
+const LS='tok-receipts';
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}};
+const save=a=>{try{localStorage.setItem(LS,JSON.stringify(a));return true}catch(e){return false}};
+$('chk').onclick=()=>{receipt();let tt=0,c=0;flat.forEach(([n,p],i)=>{const v=q[i+1]||0;tt+=v*p;c+=v});tt=calc(tt).total;if(!cur)cur=Date.now();const a=load(),r={id:cur,total:tt,cnt:c,pm:$('pm').value,it:flat.map(([n,p],i)=>[n,q[i+1]||0,p]).filter(x=>x[1]),html:$('rc').innerHTML,txt},j=a.findIndex(x=>x.id==cur);if(j<0)a.unshift(r);else a[j]=r;save(a);$('clr').hidden=false;$('ov').classList.add('show')};
+function hist(){const a=load(),p=x=>String(x).padStart(2,'0'),t=new Date().toDateString();
+$('hc').textContent='Барлығын өшіру';delete $('hc').dataset.s;
+$('hl').innerHTML=a.length?a.map(r=>{const d=new Date(r.id);return `<div class='hr' data-id='${r.id}'><div><b>${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}</b><span>${r.cnt} дана</span></div><strong>${f(r.total)}</strong><button data-x='${r.id}' aria-label='Өшіру'>✕</button></div>`}).join(''):'<p class=\'em\'>Әзірге чек жоқ. Чекті көрсеңіз, ол осында автоматты түрде сақталады.</p>';
+const td=a.filter(r=>new Date(r.id).toDateString()==t);$('hsum').textContent='Бүгін: '+td.length+' чек, '+f(td.reduce((s,r)=>s+r.total,0))}
+$('hb').onclick=()=>{hist();$('hs').classList.add('show')};
+$('hx').onclick=()=>$('hs').classList.remove('show');
+$('hl').onclick=e=>{const a=load(),x=e.target.closest('[data-x]');if(x){save(a.filter(r=>r.id!=x.dataset.x));hist();return}const row=e.target.closest('.hr');if(!row)return;const r=a.find(r=>r.id==row.dataset.id);if(r){$('rc').innerHTML=r.html;txt=r.txt;$('clr').hidden=true;$('ov').classList.add('show')}};
+$('hc').onclick=()=>{if($('hc').dataset.s){save([]);hist()}else{$('hc').dataset.s=1;$('hc').textContent='Растау: барлығын өшіру'}};
+const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function calc(s){const g=id=>+($(id).value)||0,dl=$('ot').value=='deliv'?g('dv'):0;let d=g('ds');d=$('du').value=='%'?Math.round(s*Math.min(d,100)/100):Math.min(d,s);const tp=g('tp');return{sub:s,dl,d,tp,total:s?Math.max(0,s+dl-d+tp):0}}
+const exu=()=>{$('dl').hidden=$('ot').value!='deliv';upd()};
+$('ex').addEventListener('input',exu);$('ex').addEventListener('change',exu);
+$('sq').oninput=()=>{const v=$('sq').value.trim().toLowerCase();let h=null,n=0;[...$('menu').children].forEach(el=>{if(el.tagName=='H2'){if(h)h.hidden=!n;h=el;n=0}else{const m=!v||el.querySelector('b').textContent.toLowerCase().includes(v);el.hidden=!m;if(m)n++}});if(h)h.hidden=!n};
+function rep(){const a=load(),v=$('rs').value,n=new Date(),st=v=='d'?new Date(n.getFullYear(),n.getMonth(),n.getDate()):v=='w'?new Date(n.getFullYear(),n.getMonth(),n.getDate()-6):v=='m'?new Date(n.getFullYear(),n.getMonth(),1):new Date(0);
+const L=a.filter(r=>r.id>=st.getTime()),T=L.reduce((s,r)=>s+r.total,0),P={},I={};
+L.forEach(r=>{const k=r.pm||'—';P[k]=(P[k]||0)+r.total;(r.it||[]).forEach(([nm,qt])=>I[nm]=(I[nm]||0)+qt)});
+const top=Object.entries(I).sort((x,y)=>y[1]-x[1]).slice(0,5),row=(x,y)=>`<div class=rr><span>${esc(x)}</span><b>${y}</b></div>`,no='<p class=em>Деректер жоқ</p>';
+$('rbody').innerHTML=`<div class=kpi><div><small>Түсім</small><strong>${f(T)}</strong></div><div><small>Чек саны</small><strong>${L.length}</strong></div><div><small>Орташа чек</small><strong>${f(L.length?Math.round(T/L.length):0)}</strong></div></div><h4>Төлем түрі бойынша</h4>${Object.entries(P).map(([k,x])=>row(k,f(x))).join('')||no}<h4>Ең көп сатылған тағамдар</h4>${top.map(([k,x])=>row(k,x+' дана')).join('')||no}`}
+$('rb').onclick=()=>{rep();$('rp').classList.add('show')};$('rx').onclick=()=>$('rp').classList.remove('show');$('rs').onchange=rep;
+$('csv').onclick=async()=>{const a=load().slice().reverse(),p=x=>String(x).padStart(2,'0');const t=['Күні\tУақыты\tДана\tТөлем\tСома\tТағамдар',...a.map(r=>{const d=new Date(r.id);return [p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear(),p(d.getHours())+':'+p(d.getMinutes()),r.cnt,r.pm||'',r.total,(r.it||[]).map(x=>x[0]+' ×'+x[1]).join('; ')].join('\t')})].join('\n');
+try{await navigator.clipboard.writeText(t);$('csv').textContent='Көшірілді'}catch(e){const z=$('tsv');z.hidden=false;z.value=t;z.select();$('csv').textContent='Мәтінді көшіріңіз'}setTimeout(()=>$('csv').textContent='Excel-ге көшіру',2000)};
+const RUS=[['Ас болсын! Тағамды таңдаңыз — сома мен чек өзі шығады.','Ас болсын! Выберите блюда — сумма и чек считаются сами.'],['Чекті көрсеңіз, ол осында автоматты сақталады.','Когда вы откроете чек, он сохранится здесь автоматически.'],['Әзірге чек жоқ.','Чеков пока нет.'],['Сақталған чектер','Сохранённые чеки'],['Растау: барлығын өшіру','Подтвердить: удалить все'],['Барлығын өшіру','Удалить все'],['Ең көп сатылған тағамдар','Самые продаваемые блюда'],['Төлем түрі бойынша','По способу оплаты'],['Жеткізу бағасы, ₸','Стоимость доставки, ₸'],['Соусты көбірек, пиццаны кеспеңіз...','Больше соуса, не резать пиццу...'],['Excel-ге көшіру','Копировать для Excel'],['Көшіру мүмкін емес','Не удалось скопировать'],['Мәтінді көшіріңіз','Скопируйте текст'],['Тапсырыс мәліметі','Данные заказа'],['Қанаттар мен гарнир','Крылышки и гарниры'],['дана таңдалды','шт. выбрано'],['Таңдалған жоқ','Ничего не выбрано'],['Соңғы 7 күн','Последние 7 дней'],['Өзі алып кетеді','Самовывоз'],['Жаңа тапсырыс','Новый заказ'],['Тапсырыс түрі','Тип заказа'],['Үйге жеткізу','Доставка'],['Төлем түрі','Способ оплаты'],['Ыстық роллдар','Горячие роллы'],['Суық роллдар','Холодные роллы'],['Клиент нөмірі','Номер клиента'],['Клиент аты','Имя клиента'],['Көшірілді','Скопировано'],['Тағамды іздеу','Поиск блюд'],['Чекті көру','Показать чек'],['Орташа чек','Средний чек'],['Чек саны','Кол-во чеков'],['Қолма-қол','Наличные'],['Мекенжай','Адрес'],['Жеңілдік','Скидка'],['Бүгін: ','Сегодня: '],['Бүгін','Сегодня'],['Осы ай','Этот месяц'],['Барлығы','Всего'],['Сусындар','Напитки'],['Көшіру','Копировать'],['Бөлісу','Поделиться'],['Деректер жоқ','Нет данных'],['Төлем','Оплата'],['Сомасы','Сумма'],['Жеткізу','Доставка'],['Азайту','Уменьшить'],['қосу','добавить'],['Өшіру','Удалить'],['Жабу','Закрыть'],['Жазба','Заметка'],['Түсім','Выручка'],['Чектер','Чеки'],['Есеп','Отчёт'],['Залда','В зале'],['ЖИЫНЫ','ИТОГО'],['Рақмет!','Спасибо!'],['дана','шт.'],[' чек, ',' чек., ']].sort((a,b)=>b[0].length-a[0].length);
+let LANG='kk';try{LANG=localStorage.getItem('tok-lang')||'kk'}catch(e){}
+const tr=s=>{if(LANG!='ru')return s;for(const[k,v]of RUS)s=s.split(k).join(v);return s};
+const OR=new WeakMap();
+function loc(r){const L=[];if(r.nodeType==3)L.push(r);else if(r.nodeType==1){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())L.push(n);r.querySelectorAll('[placeholder],[aria-label]').forEach(e=>['placeholder','aria-label'].forEach(a=>{if(!e.hasAttribute(a))return;e._o=e._o||{};if(!(a in e._o))e._o[a]=e.getAttribute(a);e.setAttribute(a,tr(e._o[a]))}))}
+L.forEach(n=>{if(n.parentNode&&n.parentNode.tagName=='SCRIPT')return;if(!OR.has(n))OR.set(n,n.data);const t=tr(OR.get(n));if(n.data!==t)n.data=t})}
+function setL(l){LANG=l;try{localStorage.setItem('tok-lang',l)}catch(e){}document.documentElement.lang=l;loc(document.body);document.querySelectorAll('.lg button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));upd()}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(loc))).observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+setL(LANG);
+upd();
+</script>
+</body>
+</html>
