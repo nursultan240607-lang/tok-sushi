@@ -84,10 +84,10 @@ header{position:relative}
 <label>Тапсырыс түрі<select id="ot"><option value="deliv">Үйге жеткізу</option><option value="pick">Өзі алып кетеді</option><option value="hall">Залда</option></select></label>
 <label>Клиент аты<input id="cn"></label>
 <label>Клиент нөмірі<input id="cph" type="tel" inputmode="tel" placeholder="8 7xx xxx xx xx"></label>
-<div id="dl"><label>Мекенжай<input id="ad"></label><label>Жеткізу бағасы, ₸<input id="dv" type="number" inputmode="numeric" value="500" min="0"></label></div>
-<label>Жеңілдік<span class="two"><input id="ds" type="number" inputmode="decimal" min="0" placeholder="0"><select id="du"><option>%</option><option>₸</option></select></span></label>
+<div id="dl"><label>Мекенжай<input id="ad"></label></div>
+
 <label>Чаевые, ₸<input id="tp" type="number" inputmode="numeric" min="0" placeholder="0"></label>
-<label>Төлем түрі<select id="pm"><option value="Kaspi">Kaspi</option><option value="Қолма-қол">Қолма-қол</option><option value="Карта">Карта</option></select></label>
+
 <label>Жазба<input id="nt" placeholder="Соусты көбірек, пиццаны кеспеңіз..."></label></section>
 <div class="bar"><div class="sum"><small id="cnt">Таңдалған жоқ</small><strong id="tot">0 ₸</strong></div><button class="go" id="chk" disabled>Чекті көру</button></div>
 <div class="ov" id="rp"><div class="hp"><div class="hh"><b>Есеп</b><button id="rx">Жабу</button></div><select id="rs"><option value="d">Бүгін</option><option value="w">Соңғы 7 күн</option><option value="m">Осы ай</option><option value="a">Барлығы</option></select><div id="rbody"></div></div></div>
@@ -115,11 +115,11 @@ let s=0,rows="",t=["TOK sushi","Ас болсын!","-".repeat(30),`${p(d.getDat
 flat.forEach(([n,pr,ds],i)=>{const v=q[i+1]||0;if(!v)return;s+=v*pr;rows+=`<div>${n}${ds?`<br><small>${ds}</small>`:''}</div><div class="rl q"><span>${v} × ${f(pr)}</span><span>${f(v*pr)}</span></div>`;t.push(n+(ds?' ('+ds+')':''),`  ${v} x ${f(pr)} = ${f(v*pr)}`)});
 const k=calc(s),L=[],I=[['Үйге жеткізу','Өзі алып кетеді','Залда'][$('ot').selectedIndex],$('cn').value.trim(),$('cph').value.trim(),$('ot').value=='deliv'?$('ad').value.trim():'',$('nt').value.trim()?'Жазба: '+$('nt').value.trim():''].filter(Boolean);
 if(k.dl)L.push(['Жеткізу','+'+f(k.dl)]);if(k.d)L.push(['Жеңілдік','−'+f(k.d)]);if(k.tp)L.push(['Чаевые','+'+f(k.tp)]);
-t.splice(6,0,...I,'-'.repeat(30));t.push('-'.repeat(30));if(L.length){t.push('Сомасы: '+f(s));L.forEach(([a,b])=>t.push(a+': '+b))}t.push('ЖИЫНЫ: '+f(k.total),'Төлем: '+$('pm').value,'','Рақмет!');txt=tr(t.join('\n'));
-$("rc").innerHTML=`<h3>TOK sushi</h3><div class="c">Ас болсын!</div><hr><div class="rl"><span>${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}</span><span>№ ${no}</span></div><hr>${I.map(x=>`<div>${esc(x)}</div>`).join('')}<hr>${rows}<hr>${L.length?`<div class="rl"><span>Сомасы</span><span>${f(s)}</span></div>`+L.map(([a,b])=>`<div class="rl"><span>${a}</span><span>${b}</span></div>`).join(''):''}<div class="rl tot"><span>ЖИЫНЫ</span><span>${f(k.total)}</span></div><div class="rl"><span>Төлем</span><span>${esc($('pm').value)}</span></div><hr><div class="c">Рақмет!</div>`}
+t.splice(6,0,...I,'-'.repeat(30));t.push('-'.repeat(30));if(L.length){t.push('Сомасы: '+f(s));L.forEach(([a,b])=>t.push(a+': '+b))}t.push('ЖИЫНЫ: '+f(k.total),'','Рақмет!');txt=tr(t.join('\n'));
+$("rc").innerHTML=`<h3>TOK sushi</h3><div class="c">Ас болсын!</div><hr><div class="rl"><span>${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}</span><span>№ ${no}</span></div><hr>${I.map(x=>`<div>${esc(x)}</div>`).join('')}<hr>${rows}<hr>${L.length?`<div class="rl"><span>Сомасы</span><span>${f(s)}</span></div>`+L.map(([a,b])=>`<div class="rl"><span>${a}</span><span>${b}</span></div>`).join(''):''}<div class="rl tot"><span>ЖИЫНЫ</span><span>${f(k.total)}</span></div><hr><div class="c">Рақмет!</div>`}
 let cur=null;
 $("back").onclick=()=>$("ov").classList.remove("show");
-$("clr").onclick=()=>{cur=null;['cn','cph','ad','ds','tp','nt'].forEach(i=>$(i).value='');for(const i in q)delete q[i];upd();$("ov").classList.remove("show");scrollTo(0,0)};
+$("clr").onclick=()=>{cur=null;['cn','cph','ad','tp','nt'].forEach(i=>$(i).value='');for(const i in q)delete q[i];upd();$("ov").classList.remove("show");scrollTo(0,0)};
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("cp").textContent="Көшірілді"}catch(e){$("cp").textContent="Көшіру мүмкін емес"}setTimeout(()=>$("cp").textContent="Көшіру",1600)};
 const ph=()=>{let d=$("cph").value.replace(/\D/g,"");if(d.length==11&&d[0]=="8")d="7"+d.slice(1);if(d.length==10)d="7"+d;return d};
 const go=u=>{const w=window.open(u,"_blank");if(!w)location.href=u};
@@ -130,7 +130,7 @@ if(navigator.share){$("sh").hidden=false;$("sh").onclick=async()=>{try{await nav
 const LS='tok-receipts';
 const load=()=>{try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}};
 const save=a=>{try{localStorage.setItem(LS,JSON.stringify(a));return true}catch(e){return false}};
-$('chk').onclick=()=>{receipt();let tt=0,c=0;flat.forEach(([n,p],i)=>{const v=q[i+1]||0;tt+=v*p;c+=v});tt=calc(tt).total;if(!cur)cur=Date.now();const a=load(),r={id:cur,total:tt,cnt:c,pm:$('pm').value,it:flat.map(([n,p],i)=>[n,q[i+1]||0,p]).filter(x=>x[1]),html:$('rc').innerHTML,txt},j=a.findIndex(x=>x.id==cur);if(j<0)a.unshift(r);else a[j]=r;save(a);$('clr').hidden=false;$('ov').classList.add('show')};
+$('chk').onclick=()=>{receipt();let tt=0,c=0;flat.forEach(([n,p],i)=>{const v=q[i+1]||0;tt+=v*p;c+=v});tt=calc(tt).total;if(!cur)cur=Date.now();const a=load(),r={id:cur,total:tt,cnt:c,it:flat.map(([n,p],i)=>[n,q[i+1]||0,p]).filter(x=>x[1]),html:$('rc').innerHTML,txt},j=a.findIndex(x=>x.id==cur);if(j<0)a.unshift(r);else a[j]=r;save(a);$('clr').hidden=false;$('ov').classList.add('show')};
 function hist(){const a=load(),p=x=>String(x).padStart(2,'0'),t=new Date().toDateString();
 $('hc').textContent='Барлығын өшіру';delete $('hc').dataset.s;
 $('hl').innerHTML=a.length?a.map(r=>{const d=new Date(r.id);return `<div class='hr' data-id='${r.id}'><div><b>${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}</b><span>${r.cnt} дана</span></div><strong>${f(r.total)}</strong><button data-x='${r.id}' aria-label='Өшіру'>✕</button></div>`}).join(''):'<p class=\'em\'>Әзірге чек жоқ. Чекті көрсеңіз, ол осында автоматты түрде сақталады.</p>';
@@ -140,7 +140,7 @@ $('hx').onclick=()=>$('hs').classList.remove('show');
 $('hl').onclick=e=>{const a=load(),x=e.target.closest('[data-x]');if(x){save(a.filter(r=>r.id!=x.dataset.x));hist();return}const row=e.target.closest('.hr');if(!row)return;const r=a.find(r=>r.id==row.dataset.id);if(r){$('rc').innerHTML=r.html;txt=r.txt;$('clr').hidden=true;$('ov').classList.add('show')}};
 $('hc').onclick=()=>{if($('hc').dataset.s){save([]);hist()}else{$('hc').dataset.s=1;$('hc').textContent='Растау: барлығын өшіру'}};
 const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function calc(s){const g=id=>+($(id).value)||0,dl=$('ot').value=='deliv'?g('dv'):0;let d=g('ds');d=$('du').value=='%'?Math.round(s*Math.min(d,100)/100):Math.min(d,s);const tp=g('tp');return{sub:s,dl,d,tp,total:s?Math.max(0,s+dl-d+tp):0}}
+function calc(s){const g=id=>+($(id).value)||0,dl=0;const d=0,tp=g('tp');return{sub:s,dl,d,tp,total:s?Math.max(0,s+dl-d+tp):0}}
 const exu=()=>{$('dl').hidden=$('ot').value!='deliv';upd()};
 $('ex').addEventListener('input',exu);$('ex').addEventListener('change',exu);
 $('sq').oninput=()=>{const v=$('sq').value.trim().toLowerCase();let h=null,n=0;[...$('menu').children].forEach(el=>{if(el.tagName=='H2'){if(h)h.hidden=!n;h=el;n=0}else{const m=!v||(el.querySelector('b').textContent+(el.querySelector('em')?el.querySelector('em').textContent:'')).toLowerCase().includes(v);el.hidden=!m;if(m)n++}});if(h)h.hidden=!n};
@@ -148,7 +148,7 @@ function rep(){const a=load(),v=$('rs').value,n=new Date(),st=v=='d'?new Date(n.
 const L=a.filter(r=>r.id>=st.getTime()),T=L.reduce((s,r)=>s+r.total,0),P={},I={};
 L.forEach(r=>{const k=r.pm||'—';P[k]=(P[k]||0)+r.total;(r.it||[]).forEach(([nm,qt])=>I[nm]=(I[nm]||0)+qt)});
 const top=Object.entries(I).sort((x,y)=>y[1]-x[1]).slice(0,5),row=(x,y)=>`<div class=rr><span>${esc(x)}</span><b>${y}</b></div>`,no='<p class=em>Деректер жоқ</p>';
-$('rbody').innerHTML=`<div class=kpi><div><small>Түсім</small><strong>${f(T)}</strong></div><div><small>Чек саны</small><strong>${L.length}</strong></div><div><small>Орташа чек</small><strong>${f(L.length?Math.round(T/L.length):0)}</strong></div></div><h4>Төлем түрі бойынша</h4>${Object.entries(P).map(([k,x])=>row(k,f(x))).join('')||no}<h4>Ең көп сатылған тағамдар</h4>${top.map(([k,x])=>row(k,x+' дана')).join('')||no}`}
+$('rbody').innerHTML=`<div class=kpi><div><small>Түсім</small><strong>${f(T)}</strong></div><div><small>Чек саны</small><strong>${L.length}</strong></div><div><small>Орташа чек</small><strong>${f(L.length?Math.round(T/L.length):0)}</strong></div></div><h4>Ең көп сатылған тағамдар</h4>${top.map(([k,x])=>row(k,x+' дана')).join('')||no}`}
 $('rb').onclick=()=>{rep();$('rp').classList.add('show')};$('rx').onclick=()=>$('rp').classList.remove('show');$('rs').onchange=rep;
 $('csv').onclick=async()=>{const a=load().slice().reverse(),p=x=>String(x).padStart(2,'0');const t=['Күні\tУақыты\tДана\tТөлем\tСома\tТағамдар',...a.map(r=>{const d=new Date(r.id);return [p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear(),p(d.getHours())+':'+p(d.getMinutes()),r.cnt,r.pm||'',r.total,(r.it||[]).map(x=>x[0]+' ×'+x[1]).join('; ')].join('\t')})].join('\n');
 try{await navigator.clipboard.writeText(t);$('csv').textContent='Көшірілді'}catch(e){const z=$('tsv');z.hidden=false;z.value=t;z.select();$('csv').textContent='Мәтінді көшіріңіз'}setTimeout(()=>$('csv').textContent='Excel-ге көшіру',2000)};
